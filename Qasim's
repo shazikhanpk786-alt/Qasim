@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Altaf Wig & Cosmetics | QA By Saloon Beauty</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c8;
+    --black: #0a0a0a;
+    --charcoal: #1a1a1a;
+    --dark: #111111;
+    --muted: #888;
+    --cream: #faf6ee;
+  }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–black);
+color: var(–cream);
+font-family: ‘Josefin Sans’, sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 200 200’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.04’/%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 9999;
+opacity: 0.35;
+}
+
+/* ── NAV ── */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 1000;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1.5rem 4rem;
+background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+backdrop-filter: blur(4px);
+}
+
+.nav-logo {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.4rem;
+font-weight: 400;
+letter-spacing: 0.1em;
+color: var(–gold);
+text-decoration: none;
+}
+
+.nav-logo span { font-style: italic; color: var(–cream); }
+
+.nav-links {
+display: flex;
+gap: 2.5rem;
+list-style: none;
+}
+
+.nav-links a {
+color: var(–cream);
+text-decoration: none;
+font-size: 0.7rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+opacity: 0.75;
+transition: opacity 0.3s, color 0.3s;
+}
+
+.nav-links a:hover { opacity: 1; color: var(–gold); }
+
+/* ── HERO ── */
+.hero {
+height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+overflow: hidden;
+background: var(–black);
+}
+
+.hero-bg {
+position: absolute;
+inset: 0;
+background:
+radial-gradient(ellipse 70% 60% at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 70%),
+radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.06) 0%, transparent 60%),
+linear-gradient(135deg, #0a0a0a 0%, #1a1208 50%, #0a0a0a 100%);
+}
+
+/* Decorative lines */
+.hero-lines {
+position: absolute;
+inset: 0;
+overflow: hidden;
+pointer-events: none;
+}
+.hero-lines::before,
+.hero-lines::after {
+content: ‘’;
+position: absolute;
+border: 1px solid rgba(201,168,76,0.15);
+border-radius: 50%;
+}
+.hero-lines::before {
+width: 700px; height: 700px;
+top: 50%; left: 60%;
+transform: translate(-50%, -50%);
+animation: spin 30s linear infinite;
+}
+.hero-lines::after {
+width: 450px; height: 450px;
+top: 50%; left: 60%;
+transform: translate(-50%, -50%);
+animation: spin 20s linear infinite reverse;
+}
+
+@keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+.hero-content {
+position: relative;
+z-index: 2;
+text-align: center;
+animation: fadeUp 1.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(40px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+font-size: 0.65rem;
+letter-spacing: 0.4em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 1.5rem;
+opacity: 0;
+animation: fadeUp 1s 0.3s both;
+}
+
+.hero-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(3.5rem, 8vw, 7rem);
+font-weight: 300;
+line-height: 1.05;
+letter-spacing: -0.01em;
+margin-bottom: 0.3rem;
+opacity: 0;
+animation: fadeUp 1s 0.5s both;
+}
+
+.hero-title em {
+font-style: italic;
+color: var(–gold);
+}
+
+.hero-subtitle {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(1rem, 2vw, 1.4rem);
+font-style: italic;
+font-weight: 300;
+color: var(–gold-light);
+letter-spacing: 0.08em;
+margin-bottom: 2.5rem;
+opacity: 0;
+animation: fadeUp 1s 0.7s both;
+}
+
+.hero-owner {
+font-size: 0.62rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–muted);
+margin-bottom: 3rem;
+opacity: 0;
+animation: fadeUp 1s 0.9s both;
+}
+
+.hero-cta {
+display: inline-flex;
+align-items: center;
+gap: 1rem;
+padding: 1rem 2.5rem;
+border: 1px solid var(–gold);
+color: var(–gold);
+text-decoration: none;
+font-size: 0.65rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+transition: all 0.4s;
+opacity: 0;
+animation: fadeUp 1s 1.1s both;
+}
+
+.hero-cta:hover {
+background: var(–gold);
+color: var(–black);
+}
+
+.hero-cta::after {
+content: ‘→’;
+transition: transform 0.3s;
+}
+
+.hero-cta:hover::after { transform: translateX(5px); }
+
+.scroll-indicator {
+position: absolute;
+bottom: 2.5rem;
+left: 50%;
+transform: translateX(-50%);
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 0.5rem;
+opacity: 0.4;
+animation: fadeUp 1s 1.5s both;
+}
+
+.scroll-indicator span {
+font-size: 0.55rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+}
+
+.scroll-line {
+width: 1px;
+height: 40px;
+background: linear-gradient(to bottom, var(–gold), transparent);
+animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+0%,100% { opacity: 0.4; transform: scaleY(1); }
+50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ── SECTION SHARED ── */
+section { padding: 6rem 4rem; }
+
+.section-label {
+font-size: 0.6rem;
+letter-spacing: 0.4em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 1rem;
+}
+
+.section-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2.2rem, 4vw, 3.5rem);
+font-weight: 300;
+line-height: 1.1;
+margin-bottom: 1.5rem;
+}
+
+.section-title em { font-style: italic; color: var(–gold); }
+
+.divider {
+width: 60px;
+height: 1px;
+background: linear-gradient(to right, var(–gold), transparent);
+margin-bottom: 1.5rem;
+}
+
+/* ── ABOUT ── */
+.about {
+background: var(–charcoal);
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 6rem;
+align-items: center;
+}
+
+.about-visual {
+position: relative;
+aspect-ratio: 3/4;
+background: linear-gradient(135deg, #1a1208, #0d0d0d);
+overflow: hidden;
+border: 1px solid rgba(201,168,76,0.2);
+}
+
+.about-visual::before {
+content: ‘✦’;
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+font-size: 8rem;
+color: rgba(201,168,76,0.1);
+}
+
+.about-visual-label {
+position: absolute;
+bottom: 2rem;
+left: 2rem;
+right: 2rem;
+text-align: center;
+}
+
+.about-visual-label .big {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 3.5rem;
+font-style: italic;
+color: var(–gold);
+line-height: 1;
+}
+
+.about-visual-label .small {
+font-size: 0.6rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–muted);
+}
+
+.about-text p {
+color: rgba(250,246,238,0.7);
+line-height: 1.9;
+font-size: 0.9rem;
+margin-bottom: 1.2rem;
+}
+
+.about-stats {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1.5rem;
+margin-top: 2.5rem;
+}
+
+.stat {
+padding: 1.5rem;
+border: 1px solid rgba(201,168,76,0.2);
+background: rgba(201,168,76,0.03);
+}
+
+.stat-number {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2.5rem;
+font-weight: 300;
+color: var(–gold);
+line-height: 1;
+}
+
+.stat-label {
+font-size: 0.6rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–muted);
+margin-top: 0.4rem;
+}
+
+/* ── SERVICES ── */
+.services {
+background: var(–black);
+text-align: center;
+}
+
+.services > .section-label,
+.services > .section-title,
+.services > .divider {
+margin-left: auto;
+margin-right: auto;
+}
+
+.services-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1px;
+background: rgba(201,168,76,0.15);
+border: 1px solid rgba(201,168,76,0.15);
+margin-top: 4rem;
+}
+
+.service-card {
+background: var(–black);
+padding: 3rem 2rem;
+text-align: center;
+transition: background 0.4s;
+position: relative;
+overflow: hidden;
+}
+
+.service-card::before {
+content: ‘’;
+position: absolute;
+bottom: 0; left: 0; right: 0;
+height: 2px;
+background: var(–gold);
+transform: scaleX(0);
+transition: transform 0.4s;
+}
+
+.service-card:hover { background: rgba(201,168,76,0.05); }
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+font-size: 2rem;
+margin-bottom: 1.5rem;
+display: block;
+}
+
+.service-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.4rem;
+font-weight: 400;
+color: var(–cream);
+margin-bottom: 0.75rem;
+}
+
+.service-desc {
+font-size: 0.78rem;
+color: var(–muted);
+line-height: 1.8;
+}
+
+/* ── PRODUCTS ── */
+.products {
+background: var(–dark);
+}
+
+.products-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 1.5rem;
+margin-top: 3rem;
+}
+
+.product-card {
+position: relative;
+aspect-ratio: 3/4;
+background: linear-gradient(135deg, #1a1208, #111);
+border: 1px solid rgba(201,168,76,0.15);
+overflow: hidden;
+cursor: pointer;
+transition: transform 0.4s, border-color 0.4s;
+}
+
+.product-card:hover {
+transform: translateY(-6px);
+border-color: rgba(201,168,76,0.5);
+}
+
+.product-card-inner {
+position: absolute;
+inset: 0;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 2rem;
+text-align: center;
+}
+
+.product-emoji { font-size: 3rem; margin-bottom: 1rem; }
+
+.product-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.2rem;
+font-style: italic;
+color: var(–gold-light);
+margin-bottom: 0.4rem;
+}
+
+.product-tag {
+font-size: 0.6rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–muted);
+}
+
+.product-corner {
+position: absolute;
+top: 1rem; right: 1rem;
+width: 20px; height: 20px;
+border-top: 1px solid rgba(201,168,76,0.4);
+border-right: 1px solid rgba(201,168,76,0.4);
+}
+
+/* ── WHY US ── */
+.why {
+background: var(–charcoal);
+display: grid;
+grid-template-columns: 1fr 1.5fr;
+gap: 6rem;
+align-items: center;
+}
+
+.why-list { list-style: none; margin-top: 2rem; }
+
+.why-item {
+display: flex;
+gap: 1.5rem;
+align-items: flex-start;
+padding: 1.5rem 0;
+border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+
+.why-item:last-child { border-bottom: none; }
+
+.why-num {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2rem;
+font-weight: 300;
+color: rgba(201,168,76,0.3);
+line-height: 1;
+flex-shrink: 0;
+width: 2.5rem;
+}
+
+.why-item-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.2rem;
+color: var(–cream);
+margin-bottom: 0.4rem;
+}
+
+.why-item-desc {
+font-size: 0.78rem;
+color: var(–muted);
+line-height: 1.8;
+}
+
+.why-visual {
+position: relative;
+}
+
+.why-big-text {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(4rem, 8vw, 7rem);
+font-style: italic;
+font-weight: 300;
+line-height: 1;
+color: transparent;
+-webkit-text-stroke: 1px rgba(201,168,76,0.3);
+user-select: none;
+}
+
+.why-tagline {
+margin-top: 2rem;
+font-size: 0.8rem;
+line-height: 1.9;
+color: rgba(250,246,238,0.6);
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials {
+background: var(–black);
+text-align: center;
+}
+
+.testimonials-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1.5rem;
+margin-top: 3rem;
+}
+
+.testimonial {
+padding: 2.5rem;
+border: 1px solid rgba(201,168,76,0.15);
+background: rgba(201,168,76,0.02);
+text-align: left;
+position: relative;
+}
+
+.testimonial::before {
+content: ‘”’;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 5rem;
+color: rgba(201,168,76,0.2);
+position: absolute;
+top: 0.5rem;
+left: 1.5rem;
+line-height: 1;
+}
+
+.testimonial-text {
+font-size: 0.85rem;
+color: rgba(250,246,238,0.75);
+line-height: 1.9;
+margin-bottom: 1.5rem;
+margin-top: 1.5rem;
+}
+
+.testimonial-author {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1rem;
+font-style: italic;
+color: var(–gold);
+}
+
+.testimonial-stars {
+color: var(–gold);
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+margin-bottom: 0.5rem;
+}
+
+/* ── CONTACT / CTA ── */
+.contact {
+background: linear-gradient(135deg, #0f0d08, #1a1208, #0a0a0a);
+text-align: center;
+padding: 8rem 4rem;
+position: relative;
+overflow: hidden;
+}
+
+.contact::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201,168,76,0.08), transparent);
+}
+
+.contact-content { position: relative; z-index: 1; }
+
+.contact-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(3rem, 6vw, 5rem);
+font-weight: 300;
+line-height: 1.1;
+margin-bottom: 1rem;
+}
+
+.contact-subtitle {
+font-size: 0.8rem;
+color: var(–muted);
+letter-spacing: 0.2em;
+margin-bottom: 3rem;
+}
+
+.contact-cards {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1.5rem;
+max-width: 900px;
+margin: 0 auto 3rem;
+}
+
+.contact-card {
+padding: 2rem;
+border: 1px solid rgba(201,168,76,0.2);
+background: rgba(201,168,76,0.03);
+transition: background 0.3s, border-color 0.3s;
+}
+
+.contact-card:hover {
+background: rgba(201,168,76,0.08);
+border-color: rgba(201,168,76,0.5);
+}
+
+.contact-card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+
+.contact-card-label {
+font-size: 0.6rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–muted);
+margin-bottom: 0.5rem;
+}
+
+.contact-card-value {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1rem;
+color: var(–gold-light);
+}
+
+.btn-gold {
+display: inline-block;
+padding: 1.1rem 3rem;
+background: var(–gold);
+color: var(–black);
+text-decoration: none;
+font-size: 0.65rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+font-weight: 600;
+transition: all 0.3s;
+}
+
+.btn-gold:hover {
+background: var(–gold-light);
+transform: translateY(-2px);
+}
+
+/* ── FOOTER ── */
+footer {
+background: var(–black);
+border-top: 1px solid rgba(201,168,76,0.15);
+padding: 3rem 4rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.footer-brand {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.2rem;
+color: var(–gold);
+}
+
+.footer-copy {
+font-size: 0.65rem;
+color: var(–muted);
+letter-spacing: 0.1em;
+}
+
+.footer-links {
+display: flex;
+gap: 2rem;
+list-style: none;
+}
+
+.footer-links a {
+font-size: 0.65rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–muted);
+text-decoration: none;
+transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(–gold); }
+
+/* ── MOBILE ── */
+@media(max-width: 900px) {
+nav { padding: 1.5rem 2rem; }
+.nav-links { display: none; }
+section { padding: 4rem 1.5rem; }
+.about, .why { grid-template-columns: 1fr; gap: 3rem; }
+.about-visual { aspect-ratio: 4/3; }
+.services-grid { grid-template-columns: 1fr; }
+.products-grid { grid-template-columns: repeat(2, 1fr); }
+.contact-cards { grid-template-columns: 1fr; }
+.testimonials-grid { grid-template-columns: 1fr; }
+footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+.contact { padding: 5rem 1.5rem; }
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+
+.reveal.visible {
+opacity: 1;
+transform: none;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <a class="nav-logo" href="#">Altaf <span>Wig & Cosmetics</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">QA By Saloon Beauty</p>
+    <h1 class="hero-title">Altaf <em>Wig</em> &<br/>Cosmetics</h1>
+    <p class="hero-subtitle">Where Beauty Meets Elegance</p>
+    <p class="hero-owner">Est. by Qasim Altaf · Master of Beauty</p>
+    <a href="#services" class="hero-cta">Explore Our Services</a>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+  <div class="about-visual reveal">
+    <div class="about-visual-label">
+      <div class="big">QA</div>
+      <div class="small">Quality Assured · Premium Beauty</div>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Crafted with Passion,<br/><em>Delivered with Excellence</em></h2>
+    <div class="divider"></div>
+    <p>Welcome to Altaf Wig & Cosmetics — a premier beauty destination founded and led by <strong style="color:var(--gold)">Qasim Altaf</strong>, where every client is treated like royalty. We specialize in premium wigs, hairpieces, and a full range of cosmetics curated for every beauty need.</p>
+    <p>Operating under the prestigious QA By Saloon Beauty brand, we bring decades of expertise in hair styling, wig fitting, and cosmetic consultation — all under one roof. Our commitment is to your confidence, your beauty, your transformation.</p>
+    <div class="about-stats">
+      <div class="stat">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Premium Quality</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Wig Styles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+  <p class="section-label reveal">What We Offer</p>
+  <h2 class="section-title reveal">Our Premium <em>Services</em></h2>
+  <div class="divider reveal" style="margin:0 auto 1.5rem;"></div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-icon">💇‍♀️</span>
+      <div class="service-name">Wig Fitting & Styling</div>
+      <p class="service-desc">Expert custom wig fitting tailored to your head shape, lifestyle, and personal style preferences. Human hair, synthetic, and medical wigs available.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">✨</span>
+      <div class="service-name">Cosmetic Consultation</div>
+      <p class="service-desc">Personalised beauty advice and cosmetic recommendations from our expert team. Find your perfect look with premium makeup products.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🪞</span>
+      <div class="service-name">Salon Beauty Services</div>
+      <p class="service-desc">Full-service saloon treatments including hair care, styling, colouring, and complete beauty makeovers under the QA By Saloon Beauty brand.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">👑</span>
+      <div class="service-name">Bridal & Event Wigs</div>
+      <p class="service-desc">Special occasion wig styling and glam packages for weddings, events, and photo shoots. Look extraordinary on your most important day.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔬</span>
+      <div class="service-name">Hair & Scalp Care</div>
+      <p class="service-desc">Professional assessment and treatment plans for hair loss, thinning hair, and scalp conditions. Restore your confidence naturally.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🛍️</span>
+      <div class="service-name">Retail Cosmetics</div>
+      <p class="service-desc">Curated selection of high-quality cosmetics, skincare, and beauty accessories available in-store. Only the best brands on our shelves.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+  <p class="section-label reveal">Curated Collection</p>
+  <h2 class="section-title reveal">Featured <em>Products</em></h2>
+  <div class="divider reveal"></div>
+  <div class="products-grid reveal">
+    <div class="product-card">
+      <div class="product-corner"></div>
+      <div class="product-card-inner">
+        <div class="product-emoji">💛</div>
+        <div class="product-name">Human Hair Wigs</div>
+        <div class="product-tag">Premium Collection</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-corner"></div>
+      <div class="product-card-inner">
+        <div class="product-emoji">🌸</div>
+        <div class="product-name">Synthetic Wigs</div>
+        <div class="product-tag">Everyday Style</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-corner"></div>
+      <div class="product-card-inner">
+        <div class="product-emoji">💄</div>
+        <div class="product-name">Makeup Range</div>
+        <div class="product-tag">Cosmetics</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-corner"></div>
+      <div class="product-card-inner">
+        <div class="product-emoji">🧴</div>
+        <div class="product-name">Hair Care</div>
+        <div class="product-tag">Treatments</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+
+<section class="why">
+  <div class="reveal">
+    <p class="section-label">Why Choose Us</p>
+    <h2 class="section-title">The <em>Altaf</em><br/>Difference</h2>
+    <div class="divider"></div>
+    <ul class="why-list">
+      <li class="why-item">
+        <span class="why-num">01</span>
+        <div>
+          <div class="why-item-title">Expert Craftsmanship</div>
+          <p class="why-item-desc">Every wig and beauty service is handled by trained professionals with years of hands-on experience.</p>
+        </div>
+      </li>
+      <li class="why-item">
+        <span class="why-num">02</span>
+        <div>
+          <div class="why-item-title">Premium Quality Assured</div>
+          <p class="why-item-desc">QA stands for Quality Assurance — it's not just our name, it's our promise on every product and service.</p>
+        </div>
+      </li>
+      <li class="why-item">
+        <span class="why-num">03</span>
+        <div>
+          <div class="why-item-title">Personalised Experience</div>
+          <p class="why-item-desc">We listen, we understand, and we create a beauty experience unique to you — never one-size-fits-all.</p>
+        </div>
+      </li>
+      <li class="why-item">
+        <span class="why-num">04</span>
+        <div>
+          <div class="why-item-title">Trusted by Hundreds</div>
+          <p class="why-item-desc">Hundreds of satisfied clients across the region trust us for their most important beauty needs.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="reveal">
+    <div class="why-big-text">Beauty<br/>Is Our<br/>Art</div>
+    <p class="why-tagline">At Altaf Wig & Cosmetics, we believe beauty is not just about looking good — it's about feeling powerful, confident, and entirely yourself. Under the expert guidance of <strong style="color:var(--gold-light)">Qasim Altaf</strong>, we have helped hundreds of clients discover their best selves through the transformative power of premium wigs and cosmetics.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonials">
+  <p class="section-label reveal">Client Stories</p>
+  <h2 class="section-title reveal">What Our Clients <em>Say</em></h2>
+  <div class="divider reveal" style="margin:0 auto 1.5rem;"></div>
+  <div class="testimonials-grid reveal">
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">The wig fitting experience was incredible. Qasim Altaf personally helped me find the perfect wig and the quality is outstanding. I've never felt more confident!</p>
+      <div class="testimonial-author">— Fatima A.</div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">Best cosmetics shop in the area. The products are genuine and the advice from the team is genuinely helpful. My go-to beauty destination!</p>
+      <div class="testimonial-author">— Sara K.</div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">I came for a bridal wig and left feeling like royalty. The attention to detail and the quality of the hairpiece was beyond my expectations. Thank you QA Beauty!</p>
+      <div class="testimonial-author">— Nadia M.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="contact-content">
+    <p class="section-label" style="color:var(--gold);letter-spacing:.4em;font-size:.6rem;text-transform:uppercase;margin-bottom:1rem;" class="reveal">Get In Touch</p>
+    <h2 class="contact-title reveal">Visit <em style="font-style:italic;color:var(--gold)">Us</em> Today</h2>
+    <p class="contact-subtitle reveal">Experience the QA By Saloon Beauty difference in person</p>
+    <div class="contact-cards reveal">
+      <div class="contact-card">
+        <div class="contact-card-icon">📍</div>
+        <div class="contact-card-label">Location</div>
+        <div class="contact-card-value">Find us on Google Maps<br/><a href="https://maps.app.goo.gl/4XkeC6eFr7D1toxJ7" target="_blank" style="color:var(--gold);font-size:.7rem;font-family:'Josefin Sans';letter-spacing:.1em;">View on Map →</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">👤</div>
+        <div class="contact-card-label">Owner</div>
+        <div class="contact-card-value">Qasim Altaf<br/><span style="font-size:.75rem;font-family:'Josefin Sans';color:var(--muted);">Beauty Specialist</span></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">⏰</div>
+        <div class="contact-card-label">Hours</div>
+        <div class="contact-card-value">Mon–Sat: 9am–8pm<br/><span style="font-size:.75rem;font-family:'Josefin Sans';color:var(--muted);">Sun: 10am–6pm</span></div>
+      </div>
+    </div>
+    <a href="https://maps.app.goo.gl/4XkeC6eFr7D1toxJ7" target="_blank" class="btn-gold reveal">Get Directions</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-brand">Altaf Wig & Cosmetics</div>
+  <p class="footer-copy">© 2026 QA By Saloon Beauty · Qasim Altaf · All Rights Reserved</p>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
